@@ -1,14 +1,49 @@
 <!DOCTYPE html>
-<html leng="en">
+<html lang="en">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <link rel="stylesheet" href="style.css">
+        <script src="js/main.js" defer></script>
+
         <title>Repitch Tool</title>
     </head>
 
     <body>
-        <div class="main-container">
-            Hello world!
-        </div>
+        <header>
+            <h1>Repitch Calculator</h1>
+        </header>
+
+        <main>
+            <section class="card">
+                <div class="field-cont">
+                    <div class="fld-lbl">Original BPM:</div>
+                    <input type="number" id="original-bpm-inp" class="field-inp field-inp-original-bpm" />
+                </div>
+
+                <div class="field-cont">
+                    <div class="fld-lbl">Original Key:</div>
+                    <input type="text" id="original-key-inp" class="field-inp field-inp-original-key" />
+                </div>
+
+                <div class="field-cont">
+                    <div class="fld-lbl">Target BPM:</div>
+                    <input type="number" id="trgt-bpm-inp" class="field-inp field-inp-trgt-bpm" />
+                </div>
+
+                <div class="button-section">
+                    <button class="btn calc-btn">Calculate</button>
+                </div>
+
+                <div class="results">
+                    <h2>Result</h2>
+                    <p>Closest key: <span class="closest-key-output"></span></p>
+                    <p>Exact semitone shift: <span class="exact-semitone-shift-output"></span></p>
+                    <p>Cents off: <span class="cents-off-output"></span></p>
+                    <p>Interpretation: <span class="interpretation-output"></span></p>
+                </div>
+            </section>
+        </main>
     </body>
 </html>
