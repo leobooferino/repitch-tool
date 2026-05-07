@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
         <link rel="stylesheet" href="style.css">
-        <script src="js/main.js" defer></script>
+        <script src="js/main.js" type="module"></script>
 
         <title>Repitch Tool</title>
     </head>
@@ -17,32 +17,114 @@
 
         <main>
             <section class="card">
-                <div class="field-cont">
-                    <div class="fld-lbl">Original BPM:</div>
-                    <input type="number" id="original-bpm-inp" class="field-inp field-inp-original-bpm" />
-                </div>
+                <section class="card-col card-col-left">
+                    <div class="inputs-form">
+                        
+                        <div class="field-cont span-6">
+                            <div class="fld-lbl">Original BPM:</div>
+                            <input type="number" min="1" step="0.01" id="original-bpm-inp" class="field-inp field-inp-original-bpm" />
+                        </div>
 
-                <div class="field-cont">
-                    <div class="fld-lbl">Original Key:</div>
-                    <input type="text" id="original-key-inp" class="field-inp field-inp-original-key" />
-                </div>
+                        <div class="field-cont span-6">
+                            <div class="fld-lbl">Target BPM:</div>
+                            <input type="number" id="trgt-bpm-inp" class="field-inp field-inp-trgt-bpm" />
+                            <div class="field-hint">Leave blank to explore all nearby keys.</div>
+                        </div>
 
-                <div class="field-cont">
-                    <div class="fld-lbl">Target BPM:</div>
-                    <input type="number" id="trgt-bpm-inp" class="field-inp field-inp-trgt-bpm" />
-                </div>
+                        <div class="field-cont span-6">
+                            <div class="fld-lbl">Original Note:</div>
+                            <select id="original-note-inp" class="field-inp">
+                                <option value="C">C</option>
+                                <option value="C#">C#</option>
+                                <option value="D">D</option>
+                                <option value="D#">D#</option>
+                                <option value="E">E</option>
+                                <option value="F">F</option>
+                                <option value="F#">F#</option>
+                                <option value="G">G</option>
+                                <option value="G#">G#</option>
+                                <option value="A">A</option>
+                                <option value="A#">A#</option>
+                                <option value="B">B</option>
+                            </select>
+                        </div>
 
-                <div class="button-section">
-                    <button class="btn calc-btn">Calculate</button>
-                </div>
+                        <div class="field-cont span-6">
+                            <div class="fld-lbl">Mode:</div>
+                            <select id="mode-inp" class="field-inp">
+                                <option value="minor">minor</option>
+                                <option value="major">major</option>
+                            </select>
+                        </div>
 
-                <div class="results">
-                    <h2>Result</h2>
-                    <p>Closest key: <span class="closest-key-output"></span></p>
-                    <p>Exact semitone shift: <span class="exact-semitone-shift-output"></span></p>
-                    <p>Cents off: <span class="cents-off-output"></span></p>
-                    <p>Interpretation: <span class="interpretation-output"></span></p>
-                </div>
+                        <div class="button-section field-cont span-12">
+                            <button class="btn calc-btn">Calculate</button>
+
+                            <div class="form-error"></div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <div class="card-divider"></div>
+
+                <section class="card-col card-col-right">
+                    <div class="results">
+
+                        <h2>Result</h2>
+
+                        <div class="target-result-section">
+                            <details class="result-main">
+                                <summary>
+                                    <span class="result-main-label">Closest key</span>
+                                    <span class="result-main-value closest-key-output"></span>
+                                </summary>
+
+                                <div class="result-extra">
+                                    Exact BPM for closest key:
+                                    <span class="exact-key-bpm-output"></span>
+                                </div>
+                            </details>
+
+                            <div class="result-stats">
+                                <div class="result-stat">
+                                    <span class="result-stat-label">Semitone shift</span>
+                                    <span class="result-stat-value exact-semitone-shift-output"></span>
+                                </div>
+
+                                <div class="result-stat">
+                                    <span class="result-stat-label">Cents off</span>
+                                    <span class="result-stat-value cents-off-output"></span>
+                                </div>
+                            </div>
+
+                            <div class="result-interpretation">
+                                <span class="result-stat-label">Interpretation</span>
+                                <p class="interpretation-output"></p>
+                            </div>
+                        </div>
+
+                        <div class="repitch-options-section hidden">
+                            <h3>Repitch Options</h3>
+
+                            <div class="repitch-table-wrap">
+                                <table class="repitch-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Shift</th>
+                                            <th>Key</th>
+                                            <th>BPM</th>
+                                            <th>Change</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="repitch-options-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
             </section>
         </main>
     </body>
