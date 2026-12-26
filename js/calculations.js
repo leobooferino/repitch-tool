@@ -101,3 +101,42 @@ export function getRepitchOptions(originalBPM, originalNote, mode, minShift = -1
 
     return options;
 }
+
+// Minor -> relative major is 3 semitones up; major -> relative minor is 3 down.
+export function getRelativeKey(noteIndex, mode) {
+    return mode === "minor"
+        ? `${NOTES[transposeNote(noteIndex, 3)]} major`
+        : `${NOTES[transposeNote(noteIndex, -3)]} minor`;
+}
+
+// The reverse of getRepitchOptions: given where you want to land, find what
+// each shift would have to start from. The key lands exactly, so
+// tolerancePercent only widens the BPM (to be time-stretched afterwards).
+export function getSourceOptions(targetBPM, targetNote, mode, tolerancePercent, minShift = -12, maxShift = 12) {
+    const targetNoteIndex = getNoteIndex(targetNote);
+
+    if (targetNoteIndex === undefined) {
+        throw new Error(`Invalid note: ${targetNote}`);
+    }
+
+    const tolerance = tolerancePercent / 100;
+    const options = [];
+
+    for (let semitoneShift = maxShift; semitoneShift >= minShift; semitoneShift--) {
+        const sourceNoteIndex = transposeNote(targetNoteIndex, -semitoneShift);
+        const sourceBPM = semitonesToBPM(targetBPM, -semitoneShift);
+
+        options.push({
+            semitoneShift,
+            sourceKey: `${NOTES[sourceNoteIndex]} ${mode}`,
+            relativeKey: getRelativeKey(sourceNoteIndex, mode),
+            sourceBPM,
+            minBPM: sourceBPM * (1 - tolerance),
+            maxBPM: sourceBPM * (1 + tolerance),
+            halfTimeBPM: sourceBPM / 2,
+            doubleTimeBPM: sourceBPM * 2
+        });
+    }
+
+    return options;
+}

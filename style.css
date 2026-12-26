@@ -244,6 +244,62 @@ section.card-col:last-child {
   color: #aaa;
 }
 
+.mode-switch {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: #ececec;
+  border-radius: 10px;
+}
+
+.mode-option {
+  position: relative;
+  cursor: pointer;
+}
+
+.mode-option input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.mode-option span {
+  display: block;
+  padding: 0.6rem;
+  border-radius: 7px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.mode-option input:checked + span {
+  background: #fff;
+  color: #303030;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+
+.mode-option input:focus-visible + span {
+  outline: 3px solid rgba(80, 80, 80, 0.35);
+}
+
+.check-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-size: 0.9rem;
+}
+
+.check-fields label {
+  cursor: pointer;
+}
+
+.check-fields input {
+  width: auto;
+  margin: 0 0.35rem 0 0;
+  vertical-align: middle;
+}
+
 .hidden {
   display: none;
 }
@@ -287,6 +343,28 @@ section.card-col:last-child {
 
 .repitch-table tr:last-child td {
   border-bottom: none;
+}
+
+.source-key-cell {
+  font-weight: 700;
+  color: #303030;
+}
+
+.repitch-table .secondary-cell {
+  font-weight: 400;
+  color: #767676;
+}
+
+.bpm-range {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.wide-shift-row {
+  opacity: 0.7;
 }
 
 .current-key-row {

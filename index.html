@@ -19,8 +19,19 @@
             <section class="card">
                 <section class="card-col card-col-left">
                     <div class="inputs-form">
-                        
-                        <div class="field-cont span-6">
+
+                        <div class="mode-switch span-12" role="radiogroup" aria-label="What are you starting from?">
+                            <label class="mode-option">
+                                <input type="radio" name="tool-mode" value="song" checked />
+                                <span>I have a song</span>
+                            </label>
+                            <label class="mode-option">
+                                <input type="radio" name="tool-mode" value="target" />
+                                <span>I have a target</span>
+                            </label>
+                        </div>
+
+                        <div class="field-cont span-6" data-tool-mode="song">
                             <div class="fld-lbl">Original BPM:</div>
                             <input type="number" min="1" step="0.01" id="original-bpm-inp" class="field-inp field-inp-original-bpm" />
                         </div>
@@ -28,11 +39,17 @@
                         <div class="field-cont span-6">
                             <div class="fld-lbl">Target BPM:</div>
                             <input type="number" id="trgt-bpm-inp" class="field-inp field-inp-trgt-bpm" />
-                            <div class="field-hint">Leave blank to explore all nearby keys.</div>
+                            <div class="field-hint" data-tool-mode="song">Leave blank to explore all nearby keys.</div>
+                        </div>
+
+                        <div class="field-cont span-6 hidden" data-tool-mode="target">
+                            <div class="fld-lbl">Stretch tolerance (±%):</div>
+                            <input type="number" min="0" max="50" step="0.5" value="3" id="tolerance-inp" class="field-inp" />
+                            <div class="field-hint">How much you'd time-stretch after the bounce.</div>
                         </div>
 
                         <div class="field-cont span-6">
-                            <div class="fld-lbl">Original Note:</div>
+                            <div class="fld-lbl note-label">Original Note:</div>
                             <select id="original-note-inp" class="field-inp">
                                 <option value="C">C</option>
                                 <option value="C#">C#</option>
@@ -55,6 +72,17 @@
                                 <option value="minor">minor</option>
                                 <option value="major">major</option>
                             </select>
+                        </div>
+
+                        <div class="check-fields span-12">
+                            <label>
+                                <input type="checkbox" id="wide-shifts-inp" />
+                                Show more than ±5 semitones
+                            </label>
+                            <label class="hidden" data-tool-mode="target">
+                                <input type="checkbox" id="half-double-inp" />
+                                Show half / double time
+                            </label>
                         </div>
 
                         <div class="button-section field-cont span-12">
@@ -118,6 +146,27 @@
                                         </tr>
                                     </thead>
                                     <tbody class="repitch-options-body"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <p class="source-placeholder hidden">Enter a target key and BPM to see which songs would repitch into it.</p>
+
+                        <div class="source-options-section hidden">
+                            <h3>Songs that fit <span class="source-target-output"></span></h3>
+
+                            <div class="repitch-table-wrap">
+                                <table class="repitch-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Shift</th>
+                                            <th>Look for</th>
+                                            <th>Or relative</th>
+                                            <th>BPM</th>
+                                            <th class="half-double-heading">Half / double</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="source-options-body"></tbody>
                                 </table>
                             </div>
                         </div>
